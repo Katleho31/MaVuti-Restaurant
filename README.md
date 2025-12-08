@@ -1,208 +1,239 @@
-🍽️ VUT Eats – Campus Food Ordering System
-Technologies: HTML5, CSS3, JavaScript, PHP, MySQL, Bootstrap
+# 🍽️ VUT Eats – Campus Food Ordering System
 
-📖 Overview
-VUT Eats is a web-based Campus Food Ordering System designed for the Vaal University of Technology (VUT).
-It enables students and staff to browse menus, place online food orders, and collect meals from various campus points.
-The system is built for usability, security, and mobile responsiveness using a full-stack PHP and MySQL architecture.
+<p align="left">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" />
+  <img src="https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" />
+</p>
 
-✨ Key Features
+---
 
-🛍️ Core Functionality
+## 📖 Overview
 
-User Registration & Login (secure authentication)
+**VUT Eats** is a web-based **Campus Food Ordering System** developed for the **Vaal University of Technology (VUT)**.
+The platform enables **students and staff** to:
 
-Menu Browsing (Breakfast, Lunch, Snacks, Drinks, Healthy Options)
+* Browse menus
+* Place online food orders
+* Collect meals at multiple campus pickup points
 
-Shopping Cart (add/remove items, quantity updates, auto price calculation)
+Designed with a focus on **usability**, **security**, and **mobile responsiveness**, the system is powered by **PHP**, **MySQL**, and **Bootstrap**.
 
-Order Management (checkout, confirmation, order history)
+---
 
-Fully Responsive Interface (desktop & mobile)
+## ✨ Key Features
 
-🎯 User Experience
+### 🛍️ Core Functionality
 
-Click & Collect ordering
+* **User Registration & Login** — secure authentication
+* **Menu Browsing** — Breakfast, Lunch, Snacks, Drinks, Healthy Options
+* **Shopping Cart** — add/remove items, update quantity, real‑time price calculation
+* **Order Management** — checkout, confirmation, order history
+* **Fully Responsive UI** — optimized for desktop and mobile
 
-Real-Time Order Status (Pending → In Progress → Ready)
+### 🎯 User Experience
 
-Student Number Verification
+* Click‑and‑Collect ordering
+* Real‑Time Order Status (Pending → In Progress → Ready)
+* Student Number Verification
+* Payment Methods: **Cash, Card, Student Credit**
 
-Payment Options: Cash, Card, Student Credit
+### 🏫 Campus Integration
 
-🏫 Campus Integration
 Collection Points:
 
-Main Cafeteria
+* Main Cafeteria
+* Engineering Café
+* Library Kiosk
 
-Engineering Café
+Additional:
 
-Library Kiosk
+* Operating hours aligned to academic calendar
+* Student verification
 
-Additional Features:
+---
 
-Student verification
+## 🗂️ Project Structure
 
-Operating hours aligned with academic calendar
-
-🗂️ Project Structure
+```
 vut-eats/
 ├── HTML Pages
-│ ├── index.html
-│ ├── shop.html
-│ ├── breakfast.html
-│ ├── lunch.html
-│ ├── snacks.html
-│ ├── drinks.html
-│ ├── healthy-options.html
-│ ├── details.html
-│ ├── cart.html
-│ ├── checkout.html
-│ ├── registration.html
-│ ├── order-history.html
-│ ├── contact.html
-│ └── faq.html
+│   ├── index.html
+│   ├── shop.html
+│   ├── breakfast.html
+│   ├── lunch.html
+│   ├── snacks.html
+│   ├── drinks.html
+│   ├── healthy-options.html
+│   ├── details.html
+│   ├── cart.html
+│   ├── checkout.html
+│   ├── registration.html
+│   ├── order-history.html
+│   ├── contact.html
+│   └── faq.html
 ├── Backend PHP
-│ ├── config.php
-│ ├── login.php
-│ ├── logout.php
-│ └── contact.php
+│   ├── config.php
+│   ├── login.php
+│   ├── logout.php
+│   └── contact.php
 ├── Assets
-│ ├── css/style.css
-│ ├── js/main.js
-│ └── img/
+│   ├── css/style.css
+│   ├── js/main.js
+│   └── img/
 └── README.md
+```
 
-💻 Technology Stack
+---
 
-Frontend:
+## 💻 Technology Stack
 
-HTML5
+### **Frontend**
 
-CSS3 & Bootstrap 5.3.3
+* HTML5
+* CSS3 + Bootstrap 5
+* JavaScript
+* Boxicons
 
-JavaScript
+### **Backend**
 
-Boxicons
+* PHP
+* MySQL (PDO)
+* LocalStorage (client-side persistence)
 
-Backend:
+---
 
-PHP
+## 🧠 Core Implementations
 
-MySQL with PDO
+### 🔐 User Authentication (LocalStorage)
 
-LocalStorage (client-side persistence)
-
-🧠 Core Implementations
-
-🔐 User Authentication (LocalStorage)
+```
 localStorage.setItem('vut_user', JSON.stringify(userData));
 localStorage.getItem('vut_user');
 localStorage.removeItem('vut_user');
+```
 
-🛒 Shopping Cart Logic
+### 🛒 Shopping Cart Logic
+
+```
 let cart = JSON.parse(localStorage.getItem('vut_cart') || '[]');
 cart.push({ id, name, price, image, quantity });
 localStorage.setItem('vut_cart', JSON.stringify(cart));
+```
 
-📦 Order Processing
+### 📦 Order Processing
+
+```
 const newOrder = {
-orderId: Date.now(),
-userEmail: user.email,
-items: cart,
-total,
-date: new Date().toISOString(),
-status: "Pending",
-collectionPoint,
-studentNumber,
-paymentMethod
+  orderId: Date.now(),
+  userEmail: user.email,
+  items: cart,
+  total,
+  date: new Date().toISOString(),
+  status: "Pending",
+  collectionPoint,
+  studentNumber,
+  paymentMethod
 };
+```
 
-⚙️ Installation & Setup
+---
 
-Requirements:
+## ⚙️ Installation & Setup
 
-PHP server (XAMPP, WAMP, Apache)
+### **Requirements**
 
-MySQL database
+* PHP Server (XAMPP / WAMP / Apache)
+* MySQL Database
+* Modern Browser
 
-Modern browser
+### **Setup Steps**
 
-Setup Steps:
+1. Clone the project:
 
-Clone the project:
+```
 git clone https://github.com/yourusername/vut-eats.git
+```
 
-Create a MySQL database (recommended name: sampledb).
+2. Create a MySQL database (recommended: `sampledb`).
+3. Update **config.php**:
 
-Update config.php with your database details:
+```
 $host = 'localhost';
 $dbname = 'sampledb';
 $username = 'root';
 $password = '';
+```
 
-Ensure PHP file permissions are correct.
+4. Ensure PHP file permissions are correct.
+5. Run the project in your browser.
 
-Open the project in your browser.
+---
 
-🧩 Database Schema (Example: Users Table)
+## 🧩 Database Schema Example
+
+### **Users Table**
+
+```
 CREATE TABLE users (
-id INT AUTO_INCREMENT PRIMARY KEY,
-username VARCHAR(50) NOT NULL UNIQUE,
-email VARCHAR(100) NOT NULL UNIQUE,
-password VARCHAR(255) NOT NULL,
-created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+```
 
-🧭 Usage Flow
+---
 
-For Students & Staff:
+## 🧭 Usage Flow
 
-Register an account
+### For Students & Staff
 
-Browse menu categories
+1. Register an account
+2. Browse menu
+3. Add items to cart
+4. Checkout & choose collection point
+5. Track order status
+6. Collect meal
 
-Add items to cart
+**Order Flow:** Browse → Cart → Login/Register → Checkout → Confirmation → Collection
 
-Checkout & choose collection point
+---
 
-Track order status
+## 🔒 Security Features
 
-Collect meal
+* Password hashing (`password_hash`)
+* PDO prepared statements
+* Client‑side validation
+* Secure session handling
 
-Order Flow:
-Browse → Add to Cart → Login/Register → Checkout → Confirmation → Collection
+---
 
-🔒 Security Features
+## 🌍 Browser Compatibility
 
-Password hashing (password_hash)
+* Chrome
+* Firefox
+* Safari
+* Edge
+* Android/iOS Browsers
 
-PDO prepared statements (SQL injection protection)
+---
 
-Client-side form validation
+## 🎨 Customization
 
-Secure session handling
+### **Branding:**
 
-🌍 Browser Compatibility
+* Edit colors in *style.css*
+* Add logo, institution info
 
-Google Chrome
+### **Menu Management:**
 
-Mozilla Firefox
+* Update food items, images, and prices in category pages
 
-Safari
+---
 
-Microsoft Edge
-
-Android & iOS browsers
-
-🎨 Customization Options
-
-Branding:
-
-Update colors in style.css
-
-Add logo & institution details
-
-Menu Management:
-
-Modify category pages to update food items, prices, and images
+⭐ *Feel free to fork, clone, or contribute!*
